@@ -1,28 +1,36 @@
-import { GirihPattern } from "@/components/patterns/girih-pattern";
+"use client";
+
+import Image from "next/image";
+
 import { site } from "@/data/site";
 
-/**
- * Elegant placeholder standing in for a real photo. Swap this component out
- * for a <Image> once you have a portrait — every place it's used only cares
- * about the rendered size, not the implementation.
- */
-export function PortraitPlaceholder({ className }: { className?: string }) {
-  const initials = site.name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+export function PortraitPlaceholder({
+  className,
+  priority = false,
+}: {
+  className?: string;
+  priority?: boolean;
+}) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const portraitSrc = basePath + "/images/muhammadumar-portrait.webp";
 
   return (
     <div
-      className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-card border border-line bg-surface-2 ${className ?? ""}`}
+      className={"relative isolate aspect-[4/5] overflow-hidden rounded-card border border-line bg-surface-2 " + (className ?? "")}
     >
-      <div className="absolute inset-0 opacity-20">
-        <GirihPattern size={56} strokeWidth={1} />
-      </div>
-      <span className="relative font-heading text-5xl text-text-secondary">{initials}</span>
-      <span className="sr-only">Portrait placeholder for {site.name}</span>
+      <Image
+        src={portraitSrc}
+        alt={"Portrait of " + site.name}
+        fill
+        priority={priority}
+        sizes="(max-width: 640px) 88vw, (max-width: 1024px) 390px, 360px"
+        className="object-cover object-[50%_24%]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b10]/45 via-transparent to-white/[0.03]"
+      />
+      <span className="sr-only">Portfolio portrait</span>
     </div>
   );
 }

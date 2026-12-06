@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
@@ -16,8 +17,24 @@ export function ProjectCard({ project }: { project: Project }) {
         : "projects.statusProgress";
   const statusTone = project.status === "live" ? "success" : project.status === "archived" ? "neutral" : "teal";
 
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
   return (
     <Card interactive className="group flex h-full flex-col">
+      {project.slug === "lumo" && (
+        <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-xl border border-line bg-[#090c11]">
+          <Image
+            src={basePath + "/images/lumo/market-desktop.webp"}
+            alt="LUMO Market desktop interface"
+            fill
+            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
+            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.025]"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/80">LUMO / MARKET</span>
+          </div>
+        </div>
+      )}
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-mono text-xs text-text-muted">{project.year}</p>

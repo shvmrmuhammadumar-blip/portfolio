@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import Link from "next/link";
 
 import { ProjectCard } from "@/components/project-card";
+import { ProjectGallery } from "@/components/project-gallery";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -53,6 +54,8 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
           </Reveal>
         </Container>
       </Section>
+
+      {project.slug === "lumo" && <ProjectGallery />}
 
       <Section className="border-t border-line pt-12">
         <Container size="narrow">

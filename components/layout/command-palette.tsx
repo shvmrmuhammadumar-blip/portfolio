@@ -1,168 +1,138 @@
 "use client";
 
-import { ArrowRight, FileText, Search } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight, FileText, FolderGit2, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { useCommandPalette } from "@/components/providers/command-palette-provider";
+import { useTranslation } from "@/lib/i18n";
+import { getProjects } from "@/data/projects";
 import { navItems } from "@/data/nav";
-import { projects } from "@/data/projects";
+import { useCommandPalette } from "@/components/providers/command-palette-provider";
 
-interface PaletteItem {
-  id: string;
-  label: string;
-  sublabel: string;
-  href: string;
-  kind: "page" | "project";
+function navLabelKey(href: string) {
+  return href === "/" ? "nav.home" : `nav.${href.slice(1)}`;
 }
 
 export function CommandPalette() {
   const { open, setOpen } = useCommandPalette();
+
+  if (!open) return null;
+
+  return <CommandPaletteDialog onClose={() => setOpen(false)} />;
+}
+
+function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
   const router = useRouter();
-  const inputRef = useRef<HTMLInputElement>(null);
+  const { locale, t } = useTranslation();
   const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const items = useMemo<PaletteItem[]>(
-    () => [
-      ...navItems.map((item) => ({
-        id: `page-${item.href}`,
-        label: item.label,
-        sublabel: item.path,
-        href: item.href,
-        kind: "page" as const,
-      })),
-      ...projects.map((project) => ({
-        id: `project-${project.slug}`,
-        label: project.title,
-        sublabel: project.description,
-        href: `/projects/${project.slug}`,
-        kind: "project" as const,
-      })),
-    ],
-    [],
-  );
+  const items = useMemo(() => {
+    const pages = navItems.map((item) => ({
+      title: t(navLabelKey(item.href)),
+      href: item.href,
+      description: item.path,
+      kind: "page" as const,
+    }));
 
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) return items;
-    return items.filter(
-      (item) =>
-        item.label.toLowerCase().includes(normalized) || item.sublabel.toLowerCase().includes(normalized),
-    );
-  }, [items, query]);
+    const projects = getProjects(locale).map((project) => ({
+      title: project.title,
+      href: `/projects/${project.slug}`,
+      description: project.description,
+      kind: "project" as const,
+    }));
 
-  // Reset transient UI state when the palette opens or closes. Adjusting
-  // state during render (comparing against the previous prop) is the
-  // pattern React recommends for this instead of a setState-in-effect.
-  const [prevOpen, setPrevOpen] = useState(open);
-  if (open !== prevOpen) {
-    setPrevOpen(open);
-    setActiveIndex(0);
-    if (!open) setQuery("");
-  }
+    const normalized = query.trim().toLocaleLowerCase(locale);
+    return [...pages, ...projects]
+      .filter((item) =>
+        !normalized ||
+        item.title.toLocaleLowerCase(locale).includes(normalized) ||
+        item.description.toLocaleLowerCase(locale).includes(normalized),
+      )
+      .slice(0, 8);
+  }, [locale, query, t]);
 
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-      requestAnimationFrame(() => inputRef.current?.focus());
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+    const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
-  function handleQueryChange(value: string) {
-    setQuery(value);
-    setActiveIndex(0);
-  }
-
-  function navigateTo(item: PaletteItem) {
-    setOpen(false);
-    router.push(item.href);
-  }
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setActiveIndex((index) => Math.min(index + 1, Math.max(filtered.length - 1, 0)));
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setActiveIndex((index) => Math.max(index - 1, 0));
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      const item = filtered[activeIndex];
-      if (item) navigateTo(item);
-    }
+  function navigate(href: string) {
+    onClose();
+    router.push(href);
   }
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-ink/70 px-4 pt-[12vh] backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
-          onClick={() => setOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Command palette"
-        >
-          <motion.div
-            className="w-full max-w-lg overflow-hidden rounded-card border border-line bg-surface shadow-soft"
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.18 }}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-              <Search className="size-4 text-text-muted" aria-hidden />
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(event) => handleQueryChange(event.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Jump to a page or project..."
-                className="w-full bg-transparent text-sm text-text outline-none placeholder:text-text-muted"
-                aria-label="Search pages and projects"
-              />
-              <kbd className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] text-text-muted">
-                esc
-              </kbd>
-            </div>
+    <div
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-ink/65 px-4 pt-[12vh] backdrop-blur-sm"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="command-palette-title"
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-2xl"
+      >
+        <h2 id="command-palette-title" className="sr-only">{t("command.label")}</h2>
 
-            <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
-              {filtered.length === 0 && (
-                <li className="px-3 py-6 text-center text-sm text-text-muted">No matches. Try another search.</li>
-              )}
-              {filtered.map((item, index) => (
-                <li key={item.id} role="option" aria-selected={index === activeIndex}>
-                  <button
-                    onClick={() => navigateTo(item)}
-                    onMouseEnter={() => setActiveIndex(index)}
-                    className={`flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left transition-colors ${
-                      index === activeIndex ? "bg-surface-2" : ""
-                    }`}
-                  >
-                    <FileText className="size-4 shrink-0 text-text-muted" aria-hidden />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm text-text">{item.label}</span>
-                      <span className="block truncate font-mono text-xs text-text-muted">{item.sublabel}</span>
-                    </span>
-                    <ArrowRight className="size-3.5 shrink-0 text-text-muted" aria-hidden />
-                  </button>
-                </li>
-              ))}
+        <div className="flex items-center gap-3 border-b border-line px-4">
+          <Search className="size-4 shrink-0 text-text-muted" aria-hidden />
+          <input
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t("command.placeholder")}
+            aria-label={t("command.search")}
+            className="h-14 min-w-0 flex-1 bg-transparent text-sm text-text outline-none placeholder:text-text-muted"
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t("a11y.closeMenu")}
+            className="inline-flex size-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-2 hover:text-text"
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        </div>
+
+        <div className="max-h-[min(55vh,420px)] overflow-y-auto p-2">
+          {items.length > 0 ? (
+            <ul className="space-y-1">
+              {items.map((item) => {
+                const Icon = item.kind === "page" ? FileText : FolderGit2;
+                return (
+                  <li key={item.href}>
+                    <button
+                      type="button"
+                      onClick={() => navigate(item.href)}
+                      className="group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none"
+                    >
+                      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-text-muted group-hover:text-teal">
+                        <Icon className="size-4" aria-hidden />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-medium text-text">{item.title}</span>
+                        <span className="mt-0.5 block truncate font-mono text-xs text-text-muted">{item.description}</span>
+                      </span>
+                      <ArrowUpRight className="size-4 shrink-0 text-text-muted opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          ) : (
+            <p className="px-4 py-10 text-center text-sm text-text-secondary">{t("command.none")}</p>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-line bg-surface-2/60 px-4 py-2.5 font-mono text-[11px] text-text-muted">
+          <span>{t("command.search")}</span>
+          <span className="rounded border border-line px-1.5 py-0.5">ESC</span>
+        </div>
+      </section>
+    </div>
   );
 }

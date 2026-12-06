@@ -9,9 +9,15 @@ import { useEffect, useState } from "react";
 
 import { IconButton } from "@/components/ui/icon-button";
 import { useCommandPalette } from "@/components/providers/command-palette-provider";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { navItems } from "@/data/nav";
 import { site } from "@/data/site";
+import { useTranslation } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+
+function navLabelKey(href: string) {
+  return href === "/" ? "nav.home" : `nav.${href.slice(1)}`;
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -19,6 +25,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { setOpen } = useCommandPalette();
   const { resolvedTheme, setTheme } = useTheme();
+  const { t } = useTranslation();
 
   useEffect(() => {
     function handleScroll() {
@@ -44,11 +51,9 @@ export function Navbar() {
         scrolled ? "border-b border-line bg-ink/80 backdrop-blur-md" : "border-b border-transparent",
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8" aria-label="Primary">
-        <Link href="/" className="font-mono text-sm font-medium text-text">
-          {"<"}
-          {site.name.split(" ")[0]}
-          {" />"}
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8" aria-label={t("a11y.primaryNav")}>
+        <Link href="/" className="shrink-0 font-mono text-sm font-medium text-text">
+          {"<"}{site.name.split(" ")[0]}{" />"}
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
@@ -60,33 +65,28 @@ export function Navbar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "rounded-md px-3 py-2 font-mono text-sm transition-colors",
+                    "rounded-md px-3 py-2 text-sm transition-colors",
                     active ? "text-teal" : "text-text-secondary hover:text-text",
                   )}
                 >
-                  {item.path}
+                  {t(navLabelKey(item.href))}
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <IconButton
-            label="Search pages and projects (Cmd+K)"
-            onClick={() => setOpen(true)}
-            className="hidden sm:inline-flex"
-          >
+        <div className="flex shrink-0 items-center gap-2">
+          <LanguageSwitcher />
+          <IconButton label={t("a11y.search")} onClick={() => setOpen(true)} className="hidden sm:inline-flex">
             <Search className="size-4" aria-hidden />
           </IconButton>
-          <IconButton label="Toggle color theme" onClick={toggleTheme}>
-            {/* Both icons always render; CSS (not JS state) decides which is visible,
-                so there's no hydration mismatch to guard against with a "mounted" flag. */}
+          <IconButton label={t("a11y.theme")} onClick={toggleTheme}>
             <Sun className="hidden size-4 dark:inline" aria-hidden />
             <Moon className="size-4 dark:hidden" aria-hidden />
           </IconButton>
           <IconButton
-            label={mobileOpen ? "Close menu" : "Open menu"}
+            label={mobileOpen ? t("a11y.closeMenu") : t("a11y.openMenu")}
             onClick={() => setMobileOpen((value) => !value)}
             className="md:hidden"
           >
@@ -111,11 +111,11 @@ export function Navbar() {
                     href={item.href}
                     onClick={closeMobileMenu}
                     className={cn(
-                      "block rounded-md px-2 py-3 font-mono text-sm",
+                      "block rounded-md px-2 py-3 text-sm",
                       pathname === item.href ? "text-teal" : "text-text-secondary",
                     )}
                   >
-                    {item.path}
+                    {t(navLabelKey(item.href))}
                   </Link>
                 </li>
               ))}

@@ -63,5 +63,5 @@ export interface NavItem {
 export interface SocialLink {
   label: string;
   href: string;
-  icon: "github" | "linkedin" | "telegram" | "mail";
+  icon: "github" | "linkedin" | "telegram" | "mail" | "instagram";
 }

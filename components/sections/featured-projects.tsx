@@ -1,3 +1,5 @@
+"use client";
+
 import { ArrowRight } from "lucide-react";
 
 import { ProjectCard } from "@/components/project-card";
@@ -7,9 +9,11 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { getFeaturedProjects } from "@/data/projects";
+import { useTranslation } from "@/lib/i18n";
 
 export function FeaturedProjects() {
-  const projects = getFeaturedProjects().slice(0, 3);
+  const { locale, t } = useTranslation();
+  const projects = getFeaturedProjects(locale).slice(0, 3);
 
   return (
     <Section id="work">
@@ -17,11 +21,11 @@ export function FeaturedProjects() {
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>projects/featured</Eyebrow>
-              <h2 className="mt-3 font-heading text-3xl text-text sm:text-4xl">Selected work</h2>
+              <Eyebrow>{t("home.workEyebrow")}</Eyebrow>
+              <h2 className="mt-3 font-heading text-3xl text-text sm:text-4xl">{t("home.workTitle")}</h2>
             </div>
             <Button href="/projects" variant="ghost" rightIcon={<ArrowRight className="size-4" />}>
-              All projects
+              {t("home.workAll")}
             </Button>
           </div>
         </Reveal>

@@ -38,7 +38,7 @@ export function ContactForm() {
       if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true" && !process.env.NEXT_PUBLIC_CONTACT_ENDPOINT) {
         const subject = encodeURIComponent(`Portfolio message from ${values.name}`);
         const body = encodeURIComponent(`${values.message}\n\n— ${values.name} (${values.email})`);
-        window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+        window.location.assign(`mailto:${site.email}?subject=${subject}&body=${body}`);
         setStatus("success");
         reset();
         return;

@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { CommandPaletteProvider } from "@/components/providers/command-palette-provider";
+import { LocaleProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { site } from "@/data/site";
 import "@/lib/fonts";
@@ -18,11 +19,11 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
-  keywords: ["frontend developer", "React", "Next.js", "TypeScript", "portfolio"],
+  keywords: ["web developer", "React", "Next.js", "TypeScript", "portfolio"],
   authors: [{ name: site.name }],
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "uz_UZ",
     url: site.url,
     title: `${site.name} — ${site.role}`,
     description: site.description,
@@ -47,23 +48,25 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="uz" suppressHydrationWarning>
       <body className="font-sans antialiased" id="top">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <CommandPaletteProvider>
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-text focus:shadow-soft"
-            >
-              Skip to content
-            </a>
-            <ScrollProgress />
-            <Navbar />
-            <main id="main-content">{children}</main>
-            <Footer />
-            <CommandPalette />
-          </CommandPaletteProvider>
-        </ThemeProvider>
+        <LocaleProvider>
+          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+            <CommandPaletteProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-text focus:shadow-soft"
+              >
+                Skip to content
+              </a>
+              <ScrollProgress />
+              <Navbar />
+              <main id="main-content">{children}</main>
+              <Footer />
+              <CommandPalette />
+            </CommandPaletteProvider>
+          </ThemeProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

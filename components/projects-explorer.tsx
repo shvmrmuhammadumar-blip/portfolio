@@ -6,19 +6,21 @@ import { useMemo, useState } from "react";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/lib/i18n";
 import type { Project, ProjectCategory } from "@/types";
 
-const categories: { id: ProjectCategory | "all"; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "web-app", label: "Web apps" },
-  { id: "landing-page", label: "Landing pages" },
-  { id: "tool", label: "Tools" },
-  { id: "experiment", label: "Experiments" },
+const categories: { id: ProjectCategory | "all"; key: string }[] = [
+  { id: "all", key: "projects.all" },
+  { id: "web-app", key: "projects.webApps" },
+  { id: "landing-page", key: "projects.landing" },
+  { id: "tool", key: "projects.tools" },
+  { id: "experiment", key: "projects.experiments" },
 ];
 
 export function ProjectsExplorer({ projects }: { projects: Project[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<ProjectCategory | "all">("all");
+  const { t } = useTranslation();
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -40,6 +42,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
           {categories.map((item) => (
             <button
               key={item.id}
+              type="button"
               onClick={() => setCategory(item.id)}
               aria-pressed={category === item.id}
               className={cn(
@@ -49,7 +52,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
                   : "border-line text-text-secondary hover:border-line-strong hover:text-text",
               )}
             >
-              {item.label}
+              {t(item.key)}
             </button>
           ))}
         </div>
@@ -59,8 +62,8 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search projects..."
-            aria-label="Search projects"
+            placeholder={t("projects.search")}
+            aria-label={t("projects.searchA11y")}
             className="w-full rounded-[10px] border border-line bg-surface py-2 pl-9 pr-3 text-sm text-text outline-none transition-colors focus:border-teal"
           />
         </div>
@@ -68,15 +71,9 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
 
       {filtered.length === 0 ? (
         <div className="mt-16 rounded-card border border-dashed border-line p-12 text-center">
-          <p className="text-text-secondary">No projects match that search.</p>
-          <button
-            onClick={() => {
-              setQuery("");
-              setCategory("all");
-            }}
-            className="mt-3 font-mono text-sm text-teal hover:underline"
-          >
-            clear filters
+          <p className="text-text-secondary">{t("projects.none")}</p>
+          <button type="button" onClick={() => { setQuery(""); setCategory("all"); }} className="mt-3 font-mono text-sm text-teal hover:underline">
+            {t("projects.clear")}
           </button>
         </div>
       ) : (

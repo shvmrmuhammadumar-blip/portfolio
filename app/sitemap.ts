@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { projects } from "@/data/projects";
+import { projectSlugs } from "@/data/projects";
 import { site } from "@/data/site";
 
 export const dynamic = "force-static";
@@ -11,8 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const projectRoutes = projects.map((project) => ({
-    url: `${site.url}/projects/${project.slug}`,
+  const projectRoutes = projectSlugs.map((slug) => ({
+    url: `${site.url}/projects/${slug}`,
     lastModified: new Date(),
   }));
 

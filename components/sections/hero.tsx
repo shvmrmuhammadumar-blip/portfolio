@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowRight, Github, Instagram } from "lucide-react";
+import { ArrowDown, ArrowRight, Github, Instagram, Mail, Phone, Send } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 
@@ -14,7 +14,7 @@ import { staggerChildren } from "@/lib/animations";
 import { useTranslation } from "@/lib/i18n";
 import { site, socialLinks } from "@/data/site";
 
-const icons = { github: Github, instagram: Instagram };
+const icons = { github: Github, instagram: Instagram, telegram: Send, mail: Mail, phone: Phone };
 
 export function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -87,7 +87,7 @@ export function Hero() {
                 const Icon = icons[link.icon as keyof typeof icons];
                 if (!Icon) return null;
                 return (
-                  <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label} className="text-text-muted transition-colors hover:text-text">
+                  <a key={link.label} href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined} aria-label={link.label} className="text-text-muted transition-colors hover:text-text">
                     <Icon className="size-5" aria-hidden />
                   </a>
                 );

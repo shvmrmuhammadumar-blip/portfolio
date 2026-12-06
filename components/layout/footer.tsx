@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Github, Instagram, Phone } from "lucide-react";
+import { ArrowUp, Github, Instagram, Mail, Phone, Send } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
@@ -11,6 +11,8 @@ import { useTranslation } from "@/lib/i18n";
 const icons = {
   github: Github,
   instagram: Instagram,
+  telegram: Send,
+  mail: Mail,
   phone: Phone,
 };
 
@@ -37,8 +39,8 @@ export function Footer() {
                 <a
                   key={link.label}
                   href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
+                  rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   aria-label={link.label}
                   className="inline-flex size-9 items-center justify-center rounded-[10px] border border-line text-text-secondary transition-colors hover:border-line-strong hover:text-text"
                 >

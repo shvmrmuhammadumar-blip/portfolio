@@ -44,6 +44,17 @@ export function Navbar() {
     setMobileOpen(false);
   }
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMobileOpen(false);
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
+
   return (
     <header
       className={cn(
@@ -88,6 +99,8 @@ export function Navbar() {
           <IconButton
             label={mobileOpen ? t("a11y.closeMenu") : t("a11y.openMenu")}
             onClick={() => setMobileOpen((value) => !value)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
             className="md:hidden"
           >
             {mobileOpen ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
@@ -102,6 +115,7 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
+            id="mobile-navigation"
             className="overflow-hidden border-b border-line bg-ink md:hidden"
           >
             <ul className="flex flex-col px-5 py-2">
@@ -110,6 +124,7 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     onClick={closeMobileMenu}
+                    aria-current={pathname === item.href ? "page" : undefined}
                     className={cn(
                       "block rounded-md px-2 py-3 text-sm",
                       pathname === item.href ? "text-teal" : "text-text-secondary",

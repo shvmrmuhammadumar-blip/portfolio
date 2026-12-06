@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Instagram, MapPin, Phone } from "lucide-react";
+import { Github, Instagram, Mail, MapPin, Phone, Send } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,8 @@ export function ContactContent() {
   const faqs = getFaqs(locale);
   const instagram = socialLinks.find((link) => link.icon === "instagram");
   const github = socialLinks.find((link) => link.icon === "github");
+  const telegram = socialLinks.find((link) => link.icon === "telegram");
+  const email = socialLinks.find((link) => link.icon === "mail");
 
   return (
     <Section>
@@ -44,6 +46,16 @@ export function ContactContent() {
               {instagram && (
                 <Button href={instagram.href} external leftIcon={<Instagram className="size-4" />}>
                   {t("contact.instagram")}
+                </Button>
+              )}
+              {telegram && (
+                <Button href={telegram.href} external variant="secondary" leftIcon={<Send className="size-4" />}>
+                  Telegram
+                </Button>
+              )}
+              {email && (
+                <Button href={email.href} variant="secondary" leftIcon={<Mail className="size-4" />}>
+                  {site.email}
                 </Button>
               )}
               {github && (

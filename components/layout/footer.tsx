@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Github, Instagram } from "lucide-react";
+import { ArrowUp, Github, Instagram, Phone } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
@@ -11,6 +11,7 @@ import { useTranslation } from "@/lib/i18n";
 const icons = {
   github: Github,
   instagram: Instagram,
+  phone: Phone,
 };
 
 function navLabelKey(href: string) {

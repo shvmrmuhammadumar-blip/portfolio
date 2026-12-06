@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Instagram, MapPin } from "lucide-react";
+import { Github, Instagram, MapPin, Phone } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,6 +38,9 @@ export function ContactContent() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
+              <Button href={"tel:" + site.phone} leftIcon={<Phone className="size-4" />}>
+                {site.phoneDisplay}
+              </Button>
               {instagram && (
                 <Button href={instagram.href} external leftIcon={<Instagram className="size-4" />}>
                   {t("contact.instagram")}

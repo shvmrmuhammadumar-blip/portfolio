@@ -6,7 +6,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { CommandPaletteProvider } from "@/components/providers/command-palette-provider";
 import { LocaleProvider } from "@/lib/i18n";
-import { ThemeProvider } from "@/components/providers/theme-provider";
+import { ThemeProvider } from "@teispace/next-themes";
 import { site } from "@/data/site";
 import "@/lib/fonts";
 
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="uz" suppressHydrationWarning>
       <body className="font-sans antialiased" id="top">
         <LocaleProvider>
-          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storage="local">
             <CommandPaletteProvider>
               <a
                 href="#main-content"

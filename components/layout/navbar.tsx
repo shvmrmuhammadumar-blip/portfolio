@@ -2,7 +2,7 @@
 
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useTheme } from "next-themes";
+import { useTheme } from "@teispace/next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -116,7 +116,7 @@ export function Navbar() {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
             id="mobile-navigation"
-            className="overflow-hidden border-b border-line bg-ink md:hidden"
+            className="overflow-hidden border-b border-line bg-ink/85 shadow-[0_16px_40px_rgba(0,0,0,0.08)] backdrop-blur-xl md:hidden dark:bg-[#0a0d12]/75"
           >
             <ul className="flex flex-col px-5 py-2">
               {navItems.map((item) => (

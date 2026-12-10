@@ -1,5 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
@@ -7,21 +7,55 @@ import { Card } from "@/components/ui/card";
 import { useTranslation } from "@/lib/i18n";
 import type { Project } from "@/types";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 export function ProjectCover({ project }: { project: Project }) {
   if (project.slug === "lumo") {
     return (
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-[#090c11]">
-        <Image
-          src={basePath + "/images/lumo/market-desktop.webp"}
-          alt="LUMO Market desktop interface"
-          fill
-          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
-          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.025]"
-        />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">LUMO / PRODUCT INTERFACE</span>
+      <div
+        role="img"
+        aria-label="LUMO social platform visual identity and product concept"
+        className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-[#29352f] bg-[#080d0b] text-white"
+      >
+        <div aria-hidden className="absolute -right-16 -top-24 size-72 rounded-full border border-[#d8ff72]/15" />
+        <div aria-hidden className="absolute -right-4 -top-12 size-56 rounded-full border border-[#d8ff72]/10" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(216,255,114,0.13),transparent_48%)]" />
+        <div className="relative flex h-full flex-col justify-between p-4 sm:p-6">
+          <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <span className="font-heading text-sm font-bold tracking-[0.22em]">LUMO<span className="text-[#d8ff72]">.</span></span>
+            <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/45">SOCIAL PLATFORM / 2026</span>
+          </div>
+          <div className="grid flex-1 grid-cols-[1fr_0.8fr] items-center gap-2 sm:gap-4">
+            <div className="relative z-10">
+              <p className="font-mono text-[8px] uppercase tracking-[0.22em] text-[#d8ff72] sm:text-[10px]">One space. More connection.</p>
+              <h3 className="mt-2 font-heading text-[clamp(25px,4vw,48px)] font-semibold leading-[0.92] tracking-[-0.07em]">Social,<br />in a new<br /><span className="text-[#d8ff72]">light.</span></h3>
+              <p className="mt-3 max-w-[220px] text-[9px] leading-4 text-white/50 sm:text-xs sm:leading-5">Posts · Stories · Chat · Communities</p>
+            </div>
+            <div className="relative mx-auto aspect-[0.82] w-[82%] max-w-[190px] rotate-[5deg] rounded-[22px] border border-white/15 bg-[#111a16]/90 p-2 shadow-[0_22px_55px_rgba(0,0,0,0.55)] transition-transform duration-700 group-hover:rotate-0">
+              <div className="flex items-center justify-between rounded-xl bg-[#1a261e] px-2 py-2">
+                <span className="font-heading text-[9px] font-bold tracking-widest">LUMO</span>
+                <span className="size-2 rounded-full bg-[#d8ff72]" />
+              </div>
+              <div className="mt-2 grid grid-cols-3 gap-1.5">
+                <div className="aspect-square rounded-full border border-[#d8ff72]/60 bg-[#d8ff72]/15" />
+                <div className="aspect-square rounded-full border border-white/20 bg-white/5" />
+                <div className="aspect-square rounded-full border border-white/20 bg-white/5" />
+              </div>
+              <div className="mt-2 space-y-1.5 rounded-xl bg-[#1a261e] p-2">
+                <div className="h-2 w-2/5 rounded-full bg-white/70" />
+                <div className="aspect-[1.25] rounded-lg bg-[linear-gradient(135deg,#263b2a,#8da75b_55%,#d8ff72)]" />
+                <div className="h-1.5 w-3/4 rounded-full bg-white/20" />
+                <div className="h-1.5 w-1/2 rounded-full bg-white/10" />
+              </div>
+              <div className="mt-2 flex justify-around rounded-lg bg-[#1a261e] py-2">
+                <span className="size-2 rounded-full bg-[#d8ff72]" />
+                <span className="size-2 rounded-full bg-white/25" />
+                <span className="size-2 rounded-full bg-white/25" />
+                <span className="size-2 rounded-full bg-white/25" />
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[8px] uppercase tracking-[0.15em] text-white/40">
+            <span>Product direction / concept</span><span className="text-[#d8ff72]">01 — 03</span>
+          </div>
         </div>
       </div>
     );
@@ -29,70 +63,27 @@ export function ProjectCover({ project }: { project: Project }) {
 
   if (project.slug === "market") {
     return (
-      <div
-        role="img"
-        aria-label="Concept preview for the Chinoz Market commerce project"
-        className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[#e9cda9] bg-[#ffe3c3] text-[#191817]"
-      >
-        <div aria-hidden className="absolute -right-12 -top-20 size-64 rounded-full border-[34px] border-[#e5002b]/10" />
-        <div className="relative flex h-full flex-col p-3 sm:p-4">
-          <div className="flex items-center justify-between border-b border-[#191817]/15 pb-3">
-            <span className="font-heading text-xs font-bold tracking-[-0.06em]">CHINOZ MARKET<span className="text-[#e5002b]">.</span></span>
-            <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-[#191817]/55">Curated goods / 01</span>
-          </div>
-          <div className="grid min-h-0 flex-1 grid-cols-[1.1fr_0.9fr] items-center gap-2">
-            <div className="relative z-10">
-              <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-[#e5002b]">Find your next favorite</p>
-              <p className="mt-1.5 font-heading text-[clamp(16px,1.7vw,23px)] font-semibold leading-[0.98] tracking-[-0.06em]">Good things.<br />Made simple.</p>
-              <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#e5002b] px-2 py-1 font-mono text-[7px] font-semibold uppercase tracking-[0.1em] text-white">Explore collection <span aria-hidden>↗</span></span>
-            </div>
-            <div className="relative flex h-[82%] items-center justify-center">
-              <div className="absolute right-2 top-2 h-[82%] w-[74%] rotate-[9deg] rounded-[18px] bg-[#e5002b]/15" />
-              <div className="relative flex aspect-[4/5] w-[78%] rotate-[-5deg] items-end overflow-hidden rounded-[16px] border border-black/10 bg-gradient-to-br from-[#f8f1e8] via-[#d8bda1] to-[#9e7962] p-3 shadow-xl">
-                <div className="absolute left-[18%] top-[12%] size-[58%] rounded-full border-[18px] border-[#191817]/10" />
-                <span className="relative font-mono text-[8px] uppercase tracking-[0.15em] text-[#191817]/75">Everyday objects</span>
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center justify-between border-t border-[#191817]/15 pt-1.5 font-mono text-[7px] uppercase tracking-[0.12em] text-[#191817]/55">
-            <span>Visual direction / concept</span><span>01 — 03</span>
-          </div>
-        </div>
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[#e9cda9] bg-[#fff7ed]">
+        <Image
+          src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/market/afzal-home.webp"}
+          alt="Afzal Market original homepage screenshot"
+          fill
+          sizes="(max-width: 640px) 92vw, 600px"
+          className="object-cover object-top"
+        />
       </div>
     );
   }
 
   return (
-    <div
-      role="img"
-      aria-label="Concept preview for the Barber business website"
-      className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[#4b4a40] bg-[#151815] text-[#f4efe4]"
-    >
-      <div aria-hidden className="absolute -right-16 -top-20 size-72 rounded-full border border-[#d2b477]/20" />
-      <div aria-hidden className="absolute -right-7 -top-8 size-52 rounded-full border border-[#d2b477]/15" />
-      <div className="relative flex h-full flex-col p-3 sm:p-4">
-        <div className="flex items-center justify-between border-b border-white/15 pb-3">
-          <span className="font-heading text-xs font-semibold tracking-[0.18em]">BARBER STUDIO</span>
-          <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-[#d2b477]">Barber studio</span>
-        </div>
-        <div className="grid min-h-0 flex-1 grid-cols-[1.2fr_0.8fr] items-center gap-2">
-          <div>
-            <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-[#d2b477]">Craft / precision / style</p>
-            <p className="mt-1.5 font-heading text-[clamp(16px,1.7vw,23px)] font-medium leading-[0.98] tracking-[-0.055em]">Sharp cuts.<br /><span className="text-[#d2b477]">Quiet</span> confidence.</p>
-            <span className="mt-2 inline-flex rounded-full border border-[#d2b477]/60 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-[#e8d7b5]">Book an appointment</span>
-          </div>
-          <div className="relative flex h-full items-center justify-center">
-            <div className="relative flex aspect-[4/5] w-[78%] items-center justify-center overflow-hidden rounded-t-full border border-[#d2b477]/35 bg-[radial-gradient(ellipse_at_50%_35%,#65533b_0%,#292b25_48%,#101310_100%)]">
-              <div className="absolute bottom-0 h-[65%] w-[68%] rounded-t-[48%] bg-[#0b0d0c]" />
-              <div className="absolute top-[18%] size-[34%] rounded-full bg-[#b89a70]/65" />
-              <span className="absolute bottom-3 font-mono text-[8px] uppercase tracking-[0.2em] text-[#e8d7b5]">Est. 2026</span>
-            </div>
-          </div>
-        </div>
-        <div className="flex items-center justify-between border-t border-white/15 pt-2 font-mono text-[8px] uppercase tracking-[0.15em] text-white/40">
-          <span>Visual direction / concept</span><span>02 — 03</span>
-        </div>
-      </div>
+    <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[#d4d0c7] bg-[#f2f0eb]">
+      <Image
+        src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/barber/barber-home.webp"}
+        alt="Shuhrat Ismatillayev original barber portfolio homepage screenshot"
+        fill
+        sizes="(max-width: 640px) 92vw, 600px"
+        className="object-cover object-top"
+      />
     </div>
   );
 }
@@ -118,7 +109,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <p className="font-mono text-xs text-text-muted">{project.year}</p>
           <h3 className="mt-1 font-heading text-xl text-text">{project.title}</h3>
         </div>
-        <Badge tone={statusTone} dot>{t(statusKey)}</Badge>
+        <Badge tone={statusTone} dot className="border-white/45 bg-white/65 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.06]">{t(statusKey)}</Badge>
       </div>
 
       <p className="mt-3 flex-1 text-sm text-text-secondary">{project.description}</p>

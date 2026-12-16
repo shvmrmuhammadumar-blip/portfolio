@@ -1,7 +1,7 @@
 import type { Project } from "@/types";
 import { translate, type Locale } from "@/lib/messages";
 
-export const projectSlugs = ["lumo", "market", "barber"];
+export const projectSlugs = ["lumo", "neft", "market", "barber"];
 
 export function getProjects(locale: Locale): Project[] {
   return [
@@ -31,6 +31,34 @@ export function getProjects(locale: Locale): Project[] {
       improvements: [
         translate(locale, "project.lumo.improve1"),
         translate(locale, "project.lumo.improve2"),
+      ],
+    },
+    {
+      slug: "neft",
+      title: "NEFT",
+      description: translate(locale, "project.neft.description"),
+      summary: translate(locale, "project.neft.summary"),
+      category: "web-app",
+      status: "in-progress",
+      stack: ["React", "TypeScript", "Vite", "Node.js", "Leaflet", "CSS"],
+      year: 2026,
+      role: translate(locale, "project.neft.role"),
+      featured: true,
+      problem: translate(locale, "project.neft.problem"),
+      solution: translate(locale, "project.neft.solution"),
+      features: [
+        translate(locale, "project.neft.feature1"),
+        translate(locale, "project.neft.feature2"),
+        translate(locale, "project.neft.feature3"),
+        translate(locale, "project.neft.feature4"),
+      ],
+      lessons: [
+        translate(locale, "project.neft.lesson1"),
+        translate(locale, "project.neft.lesson2"),
+      ],
+      improvements: [
+        translate(locale, "project.neft.improve1"),
+        translate(locale, "project.neft.improve2"),
       ],
     },
     {

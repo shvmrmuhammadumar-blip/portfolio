@@ -195,6 +195,55 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
         </Section>
       )}
 
+      {project.slug === "neft" && (
+        <Section className="pt-0 pb-10 sm:pb-14">
+          <Container size="narrow">
+            <Reveal>
+              <figure className="overflow-hidden rounded-3xl border border-line bg-[#07171d] p-1.5 shadow-soft sm:p-2">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+                  <Image
+                    src={basePath + "/images/neft/neft-home.png"}
+                    alt="NEFT global petroleum intelligence homepage interface"
+                    fill
+                    sizes="(max-width: 768px) 92vw, 980px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between px-3 py-3 font-mono text-[9px] uppercase tracking-[0.16em] text-white/55">
+                  <span>NEFT / PLATFORM INTERFACE</span><span>01 ? 01</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          </Container>
+        </Section>
+      )}
+
+      {project.slug === "neft" && (
+        <Section className="pt-0 pb-14 sm:pb-20">
+          <Container size="narrow">
+            <Reveal>
+              <div className="border-b border-line pb-5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-teal">NEFT / PLATFORM OVERVIEW</p>
+                <h2 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl">{t("project.neft.scaleLabel")}</h2>
+              </div>
+            </Reveal>
+            <div className="mt-5 grid grid-cols-3 gap-3">
+              {[
+                { value: "21", label: t("project.neft.stat1") },
+                { value: "44", label: t("project.neft.stat2") },
+                { value: "08", label: t("project.neft.stat3") },
+              ].map((item, index) => (
+                <Reveal key={item.label} delay={index * 0.05}>
+                  <div className="h-full rounded-2xl border border-line bg-surface px-3 py-5 sm:px-5 sm:py-6">
+                    <p className="font-heading text-3xl font-semibold tracking-tight text-text sm:text-4xl">{item.value}</p>
+                    <p className="mt-2 text-xs leading-5 text-text-secondary sm:text-sm">{item.label}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
       <Section className="border-t border-line">
         <Container size="narrow">
           <Reveal>

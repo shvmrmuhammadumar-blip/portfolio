@@ -61,6 +61,43 @@ export function ProjectCover({ project }: { project: Project }) {
     );
   }
 
+  if (project.slug === "neft") {
+    return (
+      <div
+        role="img"
+        aria-label="NEFT petroleum, Earth and energy intelligence platform visual"
+        className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-[#31515a] bg-[#07171d] text-[#f2eadb]"
+      >
+        <div aria-hidden className="absolute -right-16 -top-20 size-80 rounded-full border border-[#87b8b2]/20" />
+        <div aria-hidden className="absolute -right-7 -top-9 size-64 rounded-full border border-[#87b8b2]/20" />
+        <div aria-hidden className="absolute -right-1 top-2 size-52 rounded-full border border-[#d79a62]/25" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_76%_48%,rgba(91,157,155,0.23),transparent_48%)]" />
+        <svg aria-hidden viewBox="0 0 340 340" className="absolute -right-2 top-1/2 w-[53%] -translate-y-1/2 text-[#9cc5bd]/50 transition-transform duration-700 group-hover:rotate-6">
+          <circle cx="170" cy="170" r="118" fill="none" stroke="currentColor" strokeWidth="1" />
+          <ellipse cx="170" cy="170" rx="54" ry="118" fill="none" stroke="currentColor" strokeWidth="1" />
+          <ellipse cx="170" cy="170" rx="118" ry="42" fill="none" stroke="currentColor" strokeWidth="1" />
+          <path d="M58 132 C112 158 226 158 282 132 M58 208 C112 182 226 182 282 208" fill="none" stroke="currentColor" strokeWidth="1" />
+          <path d="M170 52 C136 99 136 241 170 288 M170 52 C204 99 204 241 170 288" fill="none" stroke="currentColor" strokeWidth="1" />
+          <circle cx="250" cy="99" r="5" fill="#e2a36d" />
+          <circle cx="92" cy="226" r="4" fill="#e2a36d" />
+        </svg>
+        <div className="relative flex h-full flex-col justify-between p-4 sm:p-6">
+          <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <span className="font-heading text-sm font-bold tracking-[0.22em]">NEFT<span className="text-[#e2a36d]">.</span></span>
+            <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/45">EARTH / ENERGY / INDUSTRY</span>
+          </div>
+          <div className="relative z-10 max-w-[66%]">
+            <p className="font-mono text-[8px] uppercase tracking-[0.22em] text-[#e2a36d] sm:text-[10px]">Connected resource intelligence</p>
+            <h3 className="mt-2 font-heading text-[clamp(24px,4vw,46px)] font-semibold leading-[0.94] tracking-[-0.07em]">Explore<br />the <span className="text-[#a8d0c6]">systems</span><br />shaping Earth.</h3>
+            <p className="mt-3 max-w-[220px] text-[9px] leading-4 text-white/55 sm:text-xs sm:leading-5">Petroleum knowledge ? Market history ? Earth atlas</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3 font-mono text-[8px] uppercase tracking-[0.15em] text-white/55 sm:gap-4">
+            <span><b className="text-[#e2a36d]">21</b> PORTALS</span><span><b className="text-[#e2a36d]">44</b> TOPICS</span><span><b className="text-[#e2a36d]">08</b> LANGUAGES</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (project.slug === "market") {
     return (
       <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[#e9cda9] bg-[#fff7ed]">

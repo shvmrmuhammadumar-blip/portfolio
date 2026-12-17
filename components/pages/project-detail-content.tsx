@@ -86,7 +86,7 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
               <div className="flex flex-wrap gap-2 lg:justify-end">
                 {project.demoUrl && (
                   <Button href={project.demoUrl} rightIcon={<ArrowUpRight className="size-4" />} external>
-                    {t("projects.liveDemo")}
+                    Open project
                   </Button>
                 )}
                 {project.repoUrl && (

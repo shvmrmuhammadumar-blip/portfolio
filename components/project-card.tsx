@@ -169,7 +169,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
           <span className="inline-flex items-center gap-1 text-sm font-medium text-text transition-colors group-hover:text-teal">
-            {t("projects.liveDemo")} <ArrowUpRight className="size-3.5" aria-hidden />
+            Open project <ArrowUpRight className="size-3.5" aria-hidden />
           </span>
         </div>
       </Card>

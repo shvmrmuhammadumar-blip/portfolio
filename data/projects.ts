@@ -8,6 +8,8 @@ export function getProjects(locale: Locale): Project[] {
     {
       slug: "lumo",
       title: "LUMO",
+      repoUrl: "https://github.com/shvmrmuhammadumar-blip/shvmrmuhammad-blip.github.io",
+      demoUrl: "https://shvmrmuhammadumar-blip.github.io/lumo/",
       description: translate(locale, "project.lumo.description"),
       summary: translate(locale, "project.lumo.summary"),
       category: "web-app",
@@ -36,6 +38,8 @@ export function getProjects(locale: Locale): Project[] {
     {
       slug: "neft",
       title: "NEFT",
+      repoUrl: "https://github.com/shvmrmuhammadumar-blip/neft",
+      demoUrl: "https://shvmrmuhammadumar-blip.github.io/neft/",
       description: translate(locale, "project.neft.description"),
       summary: translate(locale, "project.neft.summary"),
       category: "web-app",
@@ -64,6 +68,8 @@ export function getProjects(locale: Locale): Project[] {
     {
       slug: "market",
       title: "Market",
+      repoUrl: "https://github.com/shvmrmuhammadumar-blip/market",
+      demoUrl: "https://shvmrmuhammadumar-blip.github.io/market/",
       description: translate(locale, "project.market.description"),
       summary: translate(locale, "project.market.summary"),
       category: "web-app",
@@ -92,6 +98,8 @@ export function getProjects(locale: Locale): Project[] {
     {
       slug: "barber",
       title: "Barber",
+      repoUrl: "https://github.com/shvmrmuhammadumar-blip/barber",
+      demoUrl: "https://shvmrmuhammadumar-blip.github.io/barber/",
       description: translate(locale, "project.barber.description"),
       summary: translate(locale, "project.barber.summary"),
       category: "landing-page",

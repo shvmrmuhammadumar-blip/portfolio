@@ -13,7 +13,9 @@ const nextConfig: NextConfig = {
     unoptimized: isPages,
   },
   turbopack: {
-    root: path.resolve(__dirname),
+    root: process.env.NEXT_TURBOPACK_ROOT
+      ? path.resolve(process.env.NEXT_TURBOPACK_ROOT)
+      : path.resolve(__dirname),
   },
   ...(isPages
     ? {

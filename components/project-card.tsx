@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -133,46 +134,36 @@ export function ProjectCard({ project }: { project: Project }) {
         ? "projects.statusArchived"
         : "projects.statusProgress";
   const statusTone = project.status === "live" ? "success" : project.status === "archived" ? "neutral" : "teal";
-  const destination = project.demoUrl ?? "/projects/" + project.slug;
-  const external = Boolean(project.demoUrl);
 
   return (
-    <a
-      href={destination}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      aria-label={project.title}
-      className="block h-full rounded-card outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-    >
-      <Card interactive className="group flex h-full flex-col">
-        <div className="mb-5">
-          <ProjectCover project={project} />
+    <Card interactive className="group flex h-full flex-col">
+      <div className="mb-5">
+        <ProjectCover project={project} />
+      </div>
+
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="font-mono text-xs text-text-muted">{project.year}</p>
+          <h3 className="mt-1 font-heading text-xl text-text">{project.title}</h3>
         </div>
+        <Badge tone={statusTone} dot className="border-white/45 bg-white/65 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.06]">{t(statusKey)}</Badge>
+      </div>
 
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="font-mono text-xs text-text-muted">{project.year}</p>
-            <h3 className="mt-1 font-heading text-xl text-text">{project.title}</h3>
-          </div>
-          <Badge tone={statusTone} dot className="border-white/45 bg-white/65 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.06]">{t(statusKey)}</Badge>
-        </div>
+      <p className="mt-3 flex-1 text-sm text-text-secondary">{project.description}</p>
 
-        <p className="mt-3 flex-1 text-sm text-text-secondary">{project.description}</p>
+      <ul className="mt-4 flex flex-wrap gap-1.5">
+        {project.stack.map((tech) => (
+          <li key={tech}>
+            <span className="rounded-md bg-surface-2 px-2 py-1 font-mono text-[11px] text-text-secondary">{tech}</span>
+          </li>
+        ))}
+      </ul>
 
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <li key={tech}>
-              <span className="rounded-md bg-surface-2 px-2 py-1 font-mono text-[11px] text-text-secondary">{tech}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-text transition-colors group-hover:text-teal">
-            Open project <ArrowUpRight className="size-3.5" aria-hidden />
-          </span>
-        </div>
-      </Card>
-    </a>
+      <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
+        <Link href={"/projects/" + project.slug} className="inline-flex items-center gap-1 text-sm font-medium text-text transition-colors group-hover:text-teal">
+          {t("projects.caseStudy")} <ArrowUpRight className="size-3.5" aria-hidden />
+        </Link>
+      </div>
+    </Card>
   );
 }

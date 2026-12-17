@@ -1,11 +1,12 @@
 "use client";
 
 import { ArrowLeft, ArrowUpRight, Check, Github, Layers3, Sparkles } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 import { ProjectCard, ProjectCover } from "@/components/project-card";
-import { ProjectNarrativeImage } from "@/components/project-narrative-image";
+import { NeftProjectShowcase } from "@/components/neft-project-showcase";
+import { ProjectScreensGallery } from "@/components/project-screens-gallery";
+import { ProjectEngineeringNotes } from "@/components/project-engineering-notes";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -14,17 +15,15 @@ import { Section } from "@/components/ui/section";
 import { getProjectBySlug, getProjects } from "@/data/projects";
 import { useTranslation } from "@/lib/i18n";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 export function ProjectDetailContent({ slug }: { slug: string }) {
   const { locale, t } = useTranslation();
   const project = getProjectBySlug(slug, locale);
-  const related = getProjects(locale).filter((item) => item.slug !== slug).slice(0, 2);
+  const related = getProjects(locale).filter((item) => item.slug !== slug);
 
   if (!project) {
     return (
       <Section>
-        <Container size="narrow">
+        <Container size="wide">
           <h1 className="font-heading text-3xl text-text">{t("notFound.title")}</h1>
           <Button href="/projects" className="mt-6">{t("projects.backAll")}</Button>
         </Container>
@@ -54,8 +53,10 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
 
   return (
     <>
-      <Section className="pb-8 sm:pb-12">
-        <Container size="narrow">
+      <Section className="relative isolate overflow-hidden pb-10 pt-10 sm:pb-14 sm:pt-16">
+        <div aria-hidden className="pointer-events-none absolute -left-48 top-20 -z-10 size-[34rem] rounded-full bg-teal/10 blur-[130px]" />
+        <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 -z-10 size-[30rem] rounded-full bg-gold/10 blur-[120px]" />
+        <Container size="wide">
           <Reveal>
             <Link
               href="/projects"
@@ -65,54 +66,57 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
               {t("projects.backAll")}
             </Link>
 
-            <div className="mt-8 flex flex-wrap items-center gap-2">
-              <Badge tone="teal">{t(categoryKey)}</Badge>
-              <Badge tone="neutral">{project.year}</Badge>
-              <Badge tone={project.status === "live" ? "success" : "neutral"} dot>{t(statusKey)}</Badge>
-            </div>
+            <div className="mt-9 grid items-center gap-9 xl:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] xl:gap-14">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge tone="teal">{t(categoryKey)}</Badge>
+                  <Badge tone="neutral">{project.year}</Badge>
+                  <Badge tone={project.status === "live" ? "success" : "neutral"} dot>{t(statusKey)}</Badge>
+                </div>
 
-            <div className="mt-5 grid gap-7 lg:grid-cols-[minmax(0,1fr)_230px] lg:items-end">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-teal">
+                <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.24em] text-teal sm:text-xs">
                   {project.slug.toUpperCase()} <span className="px-2 text-text-muted">/</span> {t("projects.caseStudyTag")}
                 </p>
-                <h1 className="mt-3 font-heading text-5xl font-semibold tracking-[-0.065em] text-text sm:text-6xl lg:text-7xl">
+                <h1 className="mt-4 max-w-3xl font-heading text-[clamp(3.7rem,8vw,7.5rem)] font-semibold leading-[0.88] tracking-[-0.075em] text-text">
                   {project.title}
+                  <span className="text-teal">.</span>
                 </h1>
-                <p className="mt-5 max-w-2xl text-base leading-8 text-text-secondary sm:text-lg">
+                <p className="mt-6 max-w-xl text-base leading-8 text-text-secondary sm:text-lg">
                   {project.summary}
                 </p>
-              </div>
-              <div className="flex flex-wrap gap-2 lg:justify-end">
-                {project.demoUrl && (
-                  <Button href={project.demoUrl} rightIcon={<ArrowUpRight className="size-4" />} external>
-                    Open project
-                  </Button>
-                )}
-                {project.repoUrl && (
-                  <Button href={project.repoUrl} variant="secondary" leftIcon={<Github className="size-4" />} external>
-                    {t("projects.source")}
-                  </Button>
-                )}
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
 
-      <Section className="pt-0 pb-14 sm:pb-20">
-        <Container size="narrow">
-          <Reveal>
-            <div className="overflow-hidden rounded-[26px] border border-line bg-surface p-2 shadow-[0_28px_90px_rgba(0,0,0,0.16)] sm:rounded-[32px] sm:p-3">
-              <ProjectCover project={project} />
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {project.demoUrl && (
+                    <Button href={project.demoUrl} rightIcon={<ArrowUpRight className="size-4" />} external>
+                      Open project
+                    </Button>
+                  )}
+                  {project.repoUrl && (
+                    <Button href={project.repoUrl} variant="secondary" leftIcon={<Github className="size-4" />} external>
+                      {t("projects.source")}
+                    </Button>
+                  )}
+                </div>
+              </div>
+
+              <div className="relative min-w-0">
+                <div aria-hidden className="absolute -inset-3 rounded-[2.4rem] border border-line/70 bg-surface/35 shadow-[0_35px_100px_rgba(0,0,0,0.12)] sm:-inset-5" />
+                <div className="relative overflow-hidden rounded-[2rem] border border-line bg-surface p-2 shadow-[0_28px_90px_rgba(0,0,0,0.18)] sm:rounded-[2.35rem] sm:p-3">
+                  <ProjectCover project={project} />
+                </div>
+                <div className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-[#080d0b]/75 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.15em] text-white/70 shadow-lg backdrop-blur-xl sm:bottom-6 sm:left-6">
+                  Selected work <span className="mx-2 text-[#d8ff72]">/</span> {project.year}
+                </div>
+              </div>
             </div>
           </Reveal>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+
+          <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {facts.map((fact, index) => (
               <Reveal key={fact.label} delay={index * 0.04}>
-                <div className="h-full rounded-2xl border border-line bg-surface/70 px-4 py-4 sm:px-5">
+                <div className="h-full rounded-2xl border border-line bg-surface/75 px-4 py-4 shadow-sm sm:px-5 sm:py-5">
                   <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-text-muted">{fact.label}</p>
-                  <p className="mt-2 text-sm font-medium leading-5 text-text">{fact.value}</p>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-text sm:text-base">{fact.value}</p>
                 </div>
               </Reveal>
             ))}
@@ -120,107 +124,14 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
         </Container>
       </Section>
 
-      {project.slug === "market" && <ProjectNarrativeImage project="market" story="catalog" imageSide="left" />}
-      {project.slug === "barber" && <ProjectNarrativeImage project="barber" story="achievement" imageSide="left" />}
-
-      {project.slug === "lumo" && (
-        <Section className="pt-0 pb-14 sm:pb-20">
-          <Container size="narrow">
-            <Reveal>
-              <div className="grid gap-3 border-b border-line pb-6 sm:grid-cols-[0.7fr_1.3fr] sm:items-end">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-teal">LUMO / PRODUCT INTERFACE</p>
-                <div>
-                  <h2 className="font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl">
-                    {t("project.lumo.galleryTitle")}
-                  </h2>
-                  <p className="mt-2 max-w-xl text-sm leading-7 text-text-secondary">
-                    {t("project.lumo.galleryDescription")}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-            <div className="mt-7 grid gap-5 md:grid-cols-[1.4fr_0.6fr] md:items-center">
-              <Reveal>
-                <figure className="overflow-hidden rounded-3xl border border-line bg-[#080d0b] p-2 shadow-soft">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
-                    <Image
-                      src={basePath + "/images/lumo/live-desktop.webp"}
-                      alt="LUMO live rooms desktop interface"
-                      fill
-                      sizes="(max-width: 768px) 92vw, 720px"
-                      className="object-contain"
-                    />
-                  </div>
-                  <figcaption className="px-3 py-3 font-mono text-[9px] uppercase tracking-[0.16em] text-white/55">
-                    01 / {t("project.lumo.galleryLive")}
-                  </figcaption>
-                </figure>
-              </Reveal>
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-2">
-                <Reveal>
-                  <figure className="overflow-hidden rounded-3xl border border-line bg-surface p-1.5 shadow-soft">
-                    <div className="relative aspect-[412/873] overflow-hidden rounded-[20px] bg-black">
-                      <Image
-                        src={basePath + "/images/lumo/chat-mobile.webp"}
-                        alt="LUMO mobile chat interface"
-                        fill
-                        sizes="(max-width: 768px) 42vw, 150px"
-                        className="object-cover"
-                      />
-                    </div>
-                    <figcaption className="px-1 py-2 text-center font-mono text-[8px] uppercase tracking-[0.12em] text-text-muted">
-                      02 / {t("project.lumo.galleryChat")}
-                    </figcaption>
-                  </figure>
-                </Reveal>
-                <Reveal delay={0.06}>
-                  <figure className="overflow-hidden rounded-3xl border border-line bg-surface p-1.5 shadow-soft">
-                    <div className="relative aspect-[412/873] overflow-hidden rounded-[20px] bg-black">
-                      <Image
-                        src={basePath + "/images/lumo/modules-mobile.webp"}
-                        alt="LUMO mobile modules interface"
-                        fill
-                        sizes="(max-width: 768px) 42vw, 150px"
-                        className="object-cover"
-                      />
-                    </div>
-                    <figcaption className="px-1 py-2 text-center font-mono text-[8px] uppercase tracking-[0.12em] text-text-muted">
-                      03 / {t("project.lumo.galleryModules")}
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              </div>
-            </div>
-          </Container>
-        </Section>
-      )}
-
-      {project.slug === "neft" && (
-        <Section className="pt-0 pb-10 sm:pb-14">
-          <Container size="narrow">
-            <Reveal>
-              <figure className="overflow-hidden rounded-3xl border border-line bg-[#07171d] p-1.5 shadow-soft sm:p-2">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
-                  <Image
-                    src={basePath + "/images/neft/neft-home.png"}
-                    alt="NEFT global petroleum intelligence homepage interface"
-                    fill
-                    sizes="(max-width: 768px) 92vw, 980px"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <figcaption className="flex items-center justify-between px-3 py-3 font-mono text-[9px] uppercase tracking-[0.16em] text-white/55">
-                  <span>NEFT / PLATFORM INTERFACE</span><span>01 ? 01</span>
-                </figcaption>
-              </figure>
-            </Reveal>
-          </Container>
-        </Section>
-      )}
+      {project.slug === "lumo" && <ProjectScreensGallery slug="lumo" />}
+      {project.slug === "market" && <ProjectScreensGallery slug="market" />}
+      {project.slug === "barber" && <ProjectScreensGallery slug="barber" />}
+      {project.slug === "neft" && <NeftProjectShowcase />}
 
       {project.slug === "neft" && (
         <Section className="pt-0 pb-14 sm:pb-20">
-          <Container size="narrow">
+          <Container size="wide">
             <Reveal>
               <div className="border-b border-line pb-5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-teal">NEFT / PLATFORM OVERVIEW</p>
@@ -245,7 +156,7 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
         </Section>
       )}
       <Section className="border-t border-line">
-        <Container size="narrow">
+        <Container size="wide">
           <Reveal>
             <div className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-xl border border-teal/20 bg-teal-soft text-teal">
@@ -279,11 +190,9 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
         </Container>
       </Section>
 
-      {project.slug === "market" && <ProjectNarrativeImage project="market" story="cart" imageSide="right" />}
-      {project.slug === "barber" && <ProjectNarrativeImage project="barber" story="classes" imageSide="right" />}
 
       <Section className="pt-0">
-        <Container size="narrow">
+        <Container size="wide">
           <Reveal>
             <div className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-xl border border-teal/20 bg-teal-soft text-teal">
@@ -310,11 +219,14 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
         </Container>
       </Section>
 
-      {project.slug === "market" && <ProjectNarrativeImage project="market" story="saved" imageSide="left" />}
-      {project.slug === "barber" && <ProjectNarrativeImage project="barber" story="contact" imageSide="left" />}
+
+      {project.slug === "lumo" && <ProjectEngineeringNotes slug="lumo" />}
+      {project.slug === "neft" && <ProjectEngineeringNotes slug="neft" />}
+      {project.slug === "market" && <ProjectEngineeringNotes slug="market" />}
+      {project.slug === "barber" && <ProjectEngineeringNotes slug="barber" />}
 
       <Section className="border-y border-line bg-surface/40">
-        <Container size="narrow">
+        <Container size="wide">
           <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr]">
             <Reveal>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-teal">{t("projects.buildNotesTag")}</p>
@@ -372,7 +284,7 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-teal">{t("projects.moreWorkTag")}</p>
               <h2 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl">{t("projects.more")}</h2>
             </Reveal>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item, index) => (
                 <Reveal key={item.slug} delay={index * 0.06}>
                   <ProjectCard project={item} />

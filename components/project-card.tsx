@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -89,7 +88,7 @@ export function ProjectCover({ project }: { project: Project }) {
           <div className="relative z-10 max-w-[66%]">
             <p className="font-mono text-[8px] uppercase tracking-[0.22em] text-[#e2a36d] sm:text-[10px]">Connected resource intelligence</p>
             <h3 className="mt-2 font-heading text-[clamp(24px,4vw,46px)] font-semibold leading-[0.94] tracking-[-0.07em]">Explore<br />the <span className="text-[#a8d0c6]">systems</span><br />shaping Earth.</h3>
-            <p className="mt-3 max-w-[220px] text-[9px] leading-4 text-white/55 sm:text-xs sm:leading-5">Petroleum knowledge ? Market history ? Earth atlas</p>
+            <p className="mt-3 max-w-[220px] text-[9px] leading-4 text-white/55 sm:text-xs sm:leading-5">Petroleum knowledge · Market history · Earth atlas</p>
           </div>
           <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3 font-mono text-[8px] uppercase tracking-[0.15em] text-white/55 sm:gap-4">
             <span><b className="text-[#e2a36d]">21</b> PORTALS</span><span><b className="text-[#e2a36d]">44</b> TOPICS</span><span><b className="text-[#e2a36d]">08</b> LANGUAGES</span>
@@ -134,36 +133,46 @@ export function ProjectCard({ project }: { project: Project }) {
         ? "projects.statusArchived"
         : "projects.statusProgress";
   const statusTone = project.status === "live" ? "success" : project.status === "archived" ? "neutral" : "teal";
+  const destination = project.demoUrl ?? "/projects/" + project.slug;
+  const external = Boolean(project.demoUrl);
 
   return (
-    <Card interactive className="group flex h-full flex-col">
-      <div className="mb-5">
-        <ProjectCover project={project} />
-      </div>
-
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="font-mono text-xs text-text-muted">{project.year}</p>
-          <h3 className="mt-1 font-heading text-xl text-text">{project.title}</h3>
+    <a
+      href={destination}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      aria-label={project.title}
+      className="block h-full rounded-card outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+    >
+      <Card interactive className="group flex h-full flex-col">
+        <div className="mb-5">
+          <ProjectCover project={project} />
         </div>
-        <Badge tone={statusTone} dot className="border-white/45 bg-white/65 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.06]">{t(statusKey)}</Badge>
-      </div>
 
-      <p className="mt-3 flex-1 text-sm text-text-secondary">{project.description}</p>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-mono text-xs text-text-muted">{project.year}</p>
+            <h3 className="mt-1 font-heading text-xl text-text">{project.title}</h3>
+          </div>
+          <Badge tone={statusTone} dot className="border-white/45 bg-white/65 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.06]">{t(statusKey)}</Badge>
+        </div>
 
-      <ul className="mt-4 flex flex-wrap gap-1.5">
-        {project.stack.map((tech) => (
-          <li key={tech}>
-            <span className="rounded-md bg-surface-2 px-2 py-1 font-mono text-[11px] text-text-secondary">{tech}</span>
-          </li>
-        ))}
-      </ul>
+        <p className="mt-3 flex-1 text-sm text-text-secondary">{project.description}</p>
 
-      <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-        <Link href={"/projects/" + project.slug} className="inline-flex items-center gap-1 text-sm font-medium text-text transition-colors group-hover:text-teal">
-          {t("projects.caseStudy")} <ArrowUpRight className="size-3.5" aria-hidden />
-        </Link>
-      </div>
-    </Card>
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {project.stack.map((tech) => (
+            <li key={tech}>
+              <span className="rounded-md bg-surface-2 px-2 py-1 font-mono text-[11px] text-text-secondary">{tech}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-text transition-colors group-hover:text-teal">
+            {t("projects.liveDemo")} <ArrowUpRight className="size-3.5" aria-hidden />
+          </span>
+        </div>
+      </Card>
+    </a>
   );
 }

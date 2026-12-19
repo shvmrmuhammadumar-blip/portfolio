@@ -12,7 +12,7 @@ import { useTranslation } from "@/lib/i18n";
 
 export function SkillsPreview() {
   const { locale, t } = useTranslation();
-  const preview = getSkillGroups(locale).slice(0, 3);
+  const preview = getSkillGroups(locale).slice(0, 4);
 
   return (
     <Section className="bg-surface-2/40">
@@ -23,7 +23,7 @@ export function SkillsPreview() {
           <p className="mt-3 max-w-xl text-text-secondary">{t("home.skillsDesc")}</p>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {preview.map((group, index) => (
             <Reveal key={group.id} delay={index * 0.08}>
               <SkillCard group={group} />

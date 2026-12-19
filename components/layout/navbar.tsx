@@ -62,12 +62,12 @@ export function Navbar() {
         scrolled ? "border-b border-line bg-ink/80 backdrop-blur-md" : "border-b border-transparent",
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8" aria-label={t("a11y.primaryNav")}>
-        <Link href="/" className="shrink-0 font-mono text-sm font-medium text-text">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-8" aria-label={t("a11y.primaryNav")}>
+        <Link href="/" className="shrink-0 font-mono text-xs font-medium text-text sm:text-sm">
           {"<"}{site.name.split(" ")[0]}{" />"}
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (
@@ -87,7 +87,7 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <LanguageSwitcher />
           <IconButton label={t("a11y.search")} onClick={() => setOpen(true)} className="hidden sm:inline-flex">
             <Search className="size-4" aria-hidden />
@@ -101,7 +101,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((value) => !value)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            className="md:hidden"
+            className="lg:hidden"
           >
             {mobileOpen ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
           </IconButton>

@@ -4,6 +4,7 @@ import { motion, useReducedMotion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
 
 import { fadeUp } from "@/lib/animations";
+import { cn } from "@/lib/utils";
 
 interface RevealProps {
   children: ReactNode;
@@ -47,7 +48,7 @@ export function Reveal({ children, className, variants = fadeUp, delay = 0, as =
 
   return (
     <Component
-      className={className}
+      className={cn("motion-reveal", className)}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}

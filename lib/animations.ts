@@ -5,7 +5,7 @@ import type { Variants } from "motion/react";
 export const duration = {
   fast: 0.2,
   normal: 0.4,
-  slow: 0.6,
+  slow: 0.7,
 };
 
 export const easing = {
@@ -14,7 +14,7 @@ export const easing = {
 };
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,

@@ -33,6 +33,8 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: /portfolio
           NEXT_PUBLIC_SITE_URL: https://shvmrmuhammadumar-blip.github.io/portfolio
           NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_FORM_ENDPOINT }}
+          NEXT_PUBLIC_LUMO_SUPABASE_URL: https://xauicgetasmeubhlhfaw.supabase.co
+          NEXT_PUBLIC_LUMO_SUPABASE_PUBLISHABLE_KEY: sb_publishable_l6ToaXjcB5xiB3B4w6gUGw_3aswvUAF
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

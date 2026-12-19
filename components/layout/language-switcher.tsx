@@ -23,7 +23,7 @@ export function LanguageSwitcher() {
           type="button"
           onClick={() => setLocale(language.code)}
           aria-pressed={locale === language.code}
-          className={`min-w-8 rounded-md px-2 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+          className={`min-w-7 rounded-md px-1.5 py-1.5 font-mono text-[11px] font-semibold transition-colors sm:min-w-8 sm:px-2 ${
             locale === language.code
               ? "bg-teal text-ink shadow-sm"
               : "text-text-muted hover:text-text"

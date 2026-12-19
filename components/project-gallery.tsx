@@ -38,6 +38,7 @@ function BrowserFrame({
           src={basePath + src}
           alt={alt}
           fill
+          loading="lazy"
           sizes={sizes}
           className={imageClassName}
         />
@@ -63,6 +64,7 @@ function PhoneFrame({
             src={basePath + src}
             alt={alt}
             fill
+            loading="lazy"
             sizes="(max-width: 640px) 40vw, 190px"
             className="object-cover"
           />
